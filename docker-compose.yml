@@ -496,7 +496,7 @@ configs:
 
 services:
   nginx:
-    image: nginxproxy/nginx-proxy:1.10-alpine
+    image: nginxproxy/nginx-proxy:1.11.7-alpine
     networks:
       - flowforge 
     restart: always
@@ -614,7 +614,7 @@ services:
       - timeseries
 
   forge:
-    image: "flowfuse/forge-docker:3.2.0"
+    image: "flowfuse/forge-docker:3.3.2"
     networks: 
       - flowforge
     restart: always
@@ -643,7 +643,7 @@ services:
       start_period: 10s
 
   file-server:
-    image: "flowfuse/file-server:3.2.0"
+    image: "flowfuse/file-server:3.3.2"
     networks:
       - flowforge
     restart: always
