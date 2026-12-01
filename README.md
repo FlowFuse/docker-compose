@@ -70,14 +70,15 @@ This will also create a directory called `db` to hold the database files used to
 An Enterprise licence lets each team have its own QuestDB server. It is off by default.
 
 1. Set `TIMESERIES_ENABLED=true` in `.env`.
-2. Start the stack with the `timeseries` profile, which adds the PgBouncer service that devices use to query: `docker compose -p flowfuse --profile timeseries up -d`.
-3. Add a wildcard DNS entry for `*.ts.${DOMAIN}` that points at the Docker host. Each team server is published as `<random name>.ts.${DOMAIN}`.
-4. Open `TIMESERIES_PGWIRE_PORT` (default `5432`) on the host firewall. Devices connect to it on your FlowFuse host name, and PgBouncer uses the same TLS certificate as the platform when `TLS_ENABLED` is set.
-5. Set `vm.max_map_count=1048576` on the Docker host.
+2. Add a wildcard DNS entry for `*.ts.${DOMAIN}` that points at the Docker host. Each team server is published as `<slug>.ts.${DOMAIN}` through nginx-proxy.
+3. Set `vm.max_map_count=1048576` on the Docker host.
+4. Start the stack as usual. Forge starts the QuestDB containers itself through the Docker socket and joins them to the compose network. It also writes a per-host nginx-proxy configuration into the shared `nginx-proxy-vhost` volume (mounted at `/etc/nginx/vhost.d` in both forge and nginx-proxy) so that only `/ping`, `/write/v4` and `/read/v1` are reachable from outside, with WebSocket upgrades allowed. Every other path returns 404.
+
+Servers speak QWP (QuestDB Wire Protocol) over WebSocket on the HTTP port, with HTTP basic auth, so no extra port needs to be opened. When `TLS_ENABLED` is set, the hosts get a Let's Encrypt certificate and devices connect over `wss`.
 
 Set `TIMESERIES_ALLOW_PRIVATE_NETWORKS=true` only if team owners will connect their own QuestDB servers that sit on a private network. The platform checks those connections when they are saved, and by default refuses private addresses so the check cannot be used to probe your network.
 
-`TIMESERIES_IMAGE` sets the QuestDB image for new servers.
+`TIMESERIES_IMAGE` sets the QuestDB image for new servers (default `questdb/questdb:10.2.0`).
 
 See [Time-series databases](https://flowfuse.com/docs/install/timeseries/) in the FlowFuse documentation for the prerequisites, backups, upgrades and what to do when a disk fills up.
 
