@@ -70,9 +70,9 @@ This will also create a directory called `db` to hold the database files used to
 An Enterprise licence lets each team have its own QuestDB server. It is off by default.
 
 1. Set `TIMESERIES_ENABLED=true` in `.env`.
-2. Add a wildcard DNS entry for `*.ts.${DOMAIN}` that points at the Docker host. Each team server is published as `<slug>.ts.${DOMAIN}` through nginx-proxy.
+2. Add a wildcard DNS entry for `*.ts.${DOMAIN}` that points at the Docker host. Each team server is published as `<team hashid>.ts.${DOMAIN}` through nginx-proxy.
 3. Set `vm.max_map_count=1048576` on the Docker host.
-4. Start the stack as usual. Forge starts the QuestDB containers itself through the Docker socket and joins them to the compose network. It also writes a per-host nginx-proxy configuration into the shared `nginx-proxy-vhost` volume (mounted at `/etc/nginx/vhost.d` in both forge and nginx-proxy) so that only `/ping`, `/write/v4` and `/read/v1` are reachable from outside, with WebSocket upgrades allowed. Every other path returns 404.
+4. Start the stack as usual. Forge starts the QuestDB containers itself through the Docker socket and joins them to the compose network. nginx-proxy publishes each one from its `VIRTUAL_HOST` and `LETSENCRYPT_HOST` variables, and every QuestDB path is reachable.
 
 Servers speak QWP (QuestDB Wire Protocol) over WebSocket on the HTTP port, with HTTP basic auth, so no extra port needs to be opened. When `TLS_ENABLED` is set, the hosts get a Let's Encrypt certificate and devices connect over `wss`.
 

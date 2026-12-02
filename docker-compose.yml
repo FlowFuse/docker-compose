@@ -33,9 +33,7 @@ configs:
           storage:
             enabled: true
           timeseries:
-            domain: ts.${DOMAIN:?error}
-            letsencrypt: ${TLS_ENABLED:+true}
-            vhostDir: /etc/nginx/vhost.d
+            tls: ${TLS_ENABLED:+true}
       broker:
         url: mqtt://broker:1883
         public_url: ws${TLS_ENABLED:+s}://mqtt.${DOMAIN:?error}
@@ -59,16 +57,10 @@ configs:
       timeseries:
         enabled: ${TIMESERIES_ENABLED:-false}
         image: ${TIMESERIES_IMAGE:-questdb/questdb:10.2.0}
-        defaultTier: small
-        tiers:
-          small:
-            cpu: 1
-            memory: 2Gi
-            storage: 20Gi
-          medium:
-            cpu: 2
-            memory: 8Gi
-            storage: 100Gi
+        size:
+          cpu: 1
+          memory: 2Gi
+          storage: 20Gi
         external:
           enabled: true
           allowPrivateNetworks: ${TIMESERIES_ALLOW_PRIVATE_NETWORKS:-false}
@@ -484,7 +476,6 @@ services:
       - "/var/run/docker.sock:/tmp/docker.sock:ro"
       - "nginx-proxy-certs:/etc/nginx/certs"
       - "nginx-proxy-html:/usr/share/nginx/html"
-      - "nginx-proxy-vhost:/etc/nginx/vhost.d"
     configs:
       - source: nginx
         target: /etc/nginx/conf.d/my_proxy.conf
@@ -577,7 +568,6 @@ services:
     volumes:
       - "/var/run/docker.sock:/tmp/docker.sock"
       - flowfuse-persistent-storage:/opt/persistent-storage
-      - "nginx-proxy-vhost:/etc/nginx/vhost.d"
 #      - ${DOCKER_DRIVER_PRIVATE_CA_PATH}:/usr/local/ssl-certs/chain.pem
     depends_on:
       - "postgres"
@@ -651,7 +641,6 @@ volumes:
   db:
   nginx-proxy-certs:
   nginx-proxy-html:
-  nginx-proxy-vhost:
   fileStorage:
   acme:
   emqx:
