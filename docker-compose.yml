@@ -32,6 +32,8 @@ configs:
           ${DOCKER_DRIVER_PRIVATE_CA_PATH:+privateCA: ${DOCKER_DRIVER_PRIVATE_CA_PATH}}
           storage:
             enabled: true
+          timeseries:
+            tls: ${TLS_ENABLED:+true}
       broker:
         url: mqtt://broker:1883
         public_url: ws${TLS_ENABLED:+s}://mqtt.${DOMAIN:?error}
@@ -52,6 +54,13 @@ configs:
         admin:
           username: admin
           password: ${NPM_PASSWORD:-secret}
+      timeseries:
+        enabled: ${TIMESERIES_ENABLED:-false}
+        image: ${TIMESERIES_IMAGE:-questdb/questdb:10.2.0}
+        size:
+          cpu: 1
+          memory: 2Gi
+          storage: 20Gi
       ai:
         enabled: true
       assistant:
