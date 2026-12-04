@@ -61,9 +61,6 @@ configs:
           cpu: 1
           memory: 2Gi
           storage: 20Gi
-        external:
-          enabled: true
-          allowPrivateNetworks: ${TIMESERIES_ALLOW_PRIVATE_NETWORKS:-false}
       ai:
         enabled: true
       assistant:

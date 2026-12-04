@@ -76,8 +76,6 @@ An Enterprise licence lets each team have its own QuestDB server. It is off by d
 
 Servers speak QWP (QuestDB Wire Protocol) over WebSocket on the HTTP port, with HTTP basic auth, so no extra port needs to be opened. When `TLS_ENABLED` is set, the hosts get a Let's Encrypt certificate and devices connect over `wss`.
 
-Set `TIMESERIES_ALLOW_PRIVATE_NETWORKS=true` only if team owners will connect their own QuestDB servers that sit on a private network. The platform checks those connections when they are saved, and by default refuses private addresses so the check cannot be used to probe your network.
-
 `TIMESERIES_IMAGE` sets the QuestDB image for new servers (default `questdb/questdb:10.2.0`).
 
 See [Time-series databases](https://flowfuse.com/docs/install/timeseries/) in the FlowFuse documentation for the prerequisites, backups, upgrades and what to do when a disk fills up.
