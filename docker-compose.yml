@@ -491,7 +491,7 @@ services:
       start_period: 10s
 
   postgres:
-    image: postgres:14
+    image: postgres:16
     networks: 
       - flowforge
     restart: always
