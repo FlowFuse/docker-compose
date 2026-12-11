@@ -91,7 +91,7 @@ The command reports a version starting with `16`. Open FlowFuse and confirm your
     ```
 3. Bring up PostgreSQL on its own. It creates the `forge` user and both empty databases:
     ```bash
-    docker compose -p flowfuse up -d -wait postgres
+    docker compose -p flowfuse up -d --wait postgres
     ```
 4. Load the dumps:
     ```bash
