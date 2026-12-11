@@ -31,16 +31,8 @@ cp docker-compose.yml docker-compose-backup.yml
 docker compose -p flowfuse down --rmi all
 ```
 
-## 3. Copy the database volume
 
-With the containers stopped, take a copy of the whole data directory. The upgrade in step 4 rewrites it in place, and this copy is what lets you go back to PostgreSQL 14 if anything goes wrong.
-
-```bash
-docker run --rm -v flowfuse_db:/data -v "$PWD":/backup alpine \
-  tar czf /backup/flowfuse-db-volume.tar.gz -C /data .
-```
-
-## 4. Upgrade the database
+## 3. Upgrade the database
 
 ```bash
 docker run --rm -it --name pgupdate \
@@ -51,9 +43,9 @@ docker run --rm -it --name pgupdate \
   pgautoupgrade/pgautoupgrade:16-trixie
 ```
 
-The container upgrades the data directory to version 16 and exits. If it exits with an error, go to [Roll back to PostgreSQL 14](#roll-back-to-postgresql-14) rather than starting FlowFuse.
+The container upgrades the data directory to version 16 and exits. If it exits with an error, go to [Restore backup to PostgreSQL 16](#restore-backup-to-postgresql-16) rather than starting FlowFuse.
 
-## 5. Upgrade FlowFuse
+## 4. Upgrade FlowFuse
 
 From here on this is the [standard upgrade](https://flowfuse.com/docs/install/docker/#upgrade).
 
@@ -78,7 +70,7 @@ From here on this is the [standard upgrade](https://flowfuse.com/docs/install/do
     docker compose -p flowfuse up -d
     ```
 
-## 6. Check the upgrade worked
+## 5. Check the upgrade worked
 
 ```bash
 docker exec -i flowfuse-postgres-1 psql -U root -tAc 'show server_version'
@@ -86,34 +78,14 @@ docker exec -i flowfuse-postgres-1 psql -U root -tAc 'show server_version'
 
 The command reports a version starting with `16`. Open FlowFuse and confirm your instances, devices and team settings are all there.
 
-## Roll back to PostgreSQL 14
-
-Use the volume copy from step 3. This returns the database to exactly where it was before the upgrade.
-
-1. Stop the containers:
-    ```bash
-    docker compose -p flowfuse down --rmi all
-    ```
-2. Restore your old Compose file, which still pins `postgres:14`:
-    ```bash
-    cp docker-compose-backup.yml docker-compose.yml
-    ```
-3. Empty the volume and unpack the copy into it:
-    ```bash
-    docker volume rm flowfuse_db
-    docker volume create flowfuse_db
-    docker run --rm -v flowfuse_db:/data -v "$PWD":/backup alpine \
-      tar xzf /backup/flowfuse-db-volume.tar.gz -C /data
-    ```
-4. Start FlowFuse again with the command from step 5.4.
+## Restore backup to PostgreSQL 16
 
 ## Restore from the SQL backups
 
-If the volume copy is unavailable, rebuild a fresh PostgreSQL 16 database from the dumps taken in step 1.
 
 1. Stop the containers:
     ```bash
-    docker compose -p flowfuse down --rmi all
+    docker compose -p flowfuse down
     ```
 2. Delete the database volume:
     ```bash
@@ -123,7 +95,6 @@ If the volume copy is unavailable, rebuild a fresh PostgreSQL 16 database from t
     ```bash
     docker compose -p flowfuse up -d postgres
     ```
-    Use `compose up` rather than `docker start`. The Compose file delivers the init scripts and config files through inline `configs:`, which are only written into the container when `compose up` creates it.
 4. Load the dumps:
     ```bash
     bzcat flowforge-backup.sql.bz2 | docker exec -i flowfuse-postgres-1 psql -U root -d flowforge
