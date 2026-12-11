@@ -1,6 +1,6 @@
 # Upgrade PostgreSQL 14 to 16
 
-FlowFuse 3.34.0 ships PostgreSQL 16 in the Docker Compose install. If you are upgrading from 3.33.x or earlier, upgrade the database first. PostgreSQL 16 refuses to start against a version 14 data directory, so FlowFuse stays down until the data is migrated.
+FlowFuse 3.4.0 ships PostgreSQL 16 in the Docker Compose install. If you are upgrading from 3.3.x or earlier, upgrade the database first. PostgreSQL 16 refuses to start against a version 14 data directory, so FlowFuse stays down until the data is migrated.
 
 This guide takes you through the backup, the database upgrade, and the usual FlowFuse upgrade in one pass. FlowFuse is offline from step 2 until the end.
 
