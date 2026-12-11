@@ -43,7 +43,7 @@ docker run --rm -it --name pgupdate \
   pgautoupgrade/pgautoupgrade:16-trixie
 ```
 
-The container upgrades the data directory to version 16 and exits. If it exits with an error, go to [Restore backup to PostgreSQL 16](#restore-backup-to-postgresql-16) rather than starting FlowFuse.
+The container upgrades the data directory to version 16 and exits. If it exits with an error, download the new Compose file before moving to [Restore backup to PostgreSQL 16](#restore-sql-backup-to-postgresql-16) rather than starting FlowFuse.
 
 ## 4. Upgrade FlowFuse
 
@@ -78,9 +78,7 @@ docker exec -i flowfuse-postgres-1 psql -U root -tAc 'show server_version'
 
 The command reports a version starting with `16`. Open FlowFuse and confirm your instances, devices and team settings are all there.
 
-## Restore backup to PostgreSQL 16
-
-## Restore from the SQL backups
+## Restore SQL backup to PostgreSQL 16
 
 
 1. Stop the containers:
@@ -93,14 +91,18 @@ The command reports a version starting with `16`. Open FlowFuse and confirm your
     ```
 3. Bring up PostgreSQL on its own. It creates the `forge` user and both empty databases:
     ```bash
-    docker compose -p flowfuse up -d postgres
+    docker compose -p flowfuse up -d -wait postgres
     ```
 4. Load the dumps:
     ```bash
     bzcat flowforge-backup.sql.bz2 | docker exec -i flowfuse-postgres-1 psql -U root -d flowforge
     bzcat ff-context-backup.sql.bz2 | docker exec -i flowfuse-postgres-1 psql -U root -d ff-context
     ```
-5. Start the rest of the stack:
+5. Start the rest of the stack with automatic TLS:
+    ```bash
+    docker compose --profile autotls -p flowfuse up -d
+    ```
+    In every other case:
     ```bash
     docker compose -p flowfuse up -d
     ```
