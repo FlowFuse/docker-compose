@@ -456,7 +456,7 @@ configs:
 
 services:
   nginx:
-    image: nginxproxy/nginx-proxy:1.11.7-alpine
+    image: nginxproxy/nginx-proxy:1.11.9-alpine
     networks:
       - flowforge 
     restart: always
