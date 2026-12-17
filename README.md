@@ -65,6 +65,21 @@ docker-compose -p flowforge up -d
 
 This will also create a directory called `db` to hold the database files used to store project instance and user information.
 
+## Time-series databases
+
+An Enterprise licence lets each team have its own QuestDB server. It is off by default.
+
+1. Set `TIMESERIES_ENABLED=true` in `.env`.
+2. Add a wildcard DNS entry for `*.ts.${DOMAIN}` that points at the Docker host. Each team server is published as `<team hashid>.ts.${DOMAIN}` through nginx-proxy.
+3. Set `vm.max_map_count=1048576` on the Docker host.
+4. Start the stack as usual. Forge starts the QuestDB containers itself through the Docker socket and joins them to the compose network. nginx-proxy publishes each one from its `VIRTUAL_HOST` and `LETSENCRYPT_HOST` variables, and every QuestDB path is reachable.
+
+Servers speak QWP (QuestDB Wire Protocol) over WebSocket on the HTTP port, with HTTP basic auth, so no extra port needs to be opened. When `TLS_ENABLED` is set, the hosts get a Let's Encrypt certificate and devices connect over `wss`.
+
+`TIMESERIES_IMAGE` sets the QuestDB image for new servers (default `questdb/questdb:10.2.0`).
+
+See [Time-series databases](https://flowfuse.com/docs/install/timeseries/) in the FlowFuse documentation for the prerequisites, backups, upgrades and what to do when a disk fills up.
+
 # Upgrading
 
 If upgrading from version before version 1.2.0 you will need to manually create the database for the persistent context store.
