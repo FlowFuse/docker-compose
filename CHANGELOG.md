@@ -1,3 +1,15 @@
+#### 3.4.0: Release
+
+ - Upgrade to NR 4.1.19 and 5.0.11 (#405)
+ - Bump hoverkraft-tech/compose-action from 3.2.3 to 3.2.4 (#404)
+ - Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#403)
+ - Update nginx-proxy image version to 1.11.9 (#402)
+ - Postgres 14 to 16 upgrade (#400)
+ - Bump hoverkraft-tech/compose-action from 3.2.2 to 3.2.3 (#399)
+ - Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#397)
+ - Bump hoverkraft-tech/compose-action from 3.2.1 to 3.2.2 (#396)
+ - fix: update nginx proxy version (#395)
+
 #### 3.3.2: Release
 
 
