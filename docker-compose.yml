@@ -465,7 +465,7 @@ configs:
 
 services:
   nginx:
-    image: nginxproxy/nginx-proxy:1.11.7-alpine
+    image: nginxproxy/nginx-proxy:1.11.9-alpine
     networks:
       - flowforge 
     restart: always
@@ -500,7 +500,7 @@ services:
       start_period: 10s
 
   postgres:
-    image: postgres:14
+    image: postgres:16
     networks: 
       - flowforge
     restart: always
@@ -551,7 +551,7 @@ services:
       - emqx:/opt/emqx/data
 
   forge:
-    image: "flowfuse/forge-docker:3.3.2"
+    image: "flowfuse/forge-docker:3.4.0"
     networks: 
       - flowforge
     restart: always
@@ -578,7 +578,7 @@ services:
       start_period: 10s
 
   file-server:
-    image: "flowfuse/file-server:3.3.2"
+    image: "flowfuse/file-server:3.4.0"
     networks:
       - flowforge
     restart: always

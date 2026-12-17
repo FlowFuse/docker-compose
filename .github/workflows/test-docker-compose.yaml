@@ -60,7 +60,7 @@ jobs:
           sed -i 's/DOMAIN=.*/DOMAIN=ci-example.com/' .env
 
       - name: Create stack
-        uses: hoverkraft-tech/compose-action@2b5b9a275511b1f6f417d2095608d6290c10aec4 # v3.2.2
+        uses: hoverkraft-tech/compose-action@a4b672ca720989a20a43ebbca654fda8a6aed0c7 # v3.2.4
         with:
           compose-file: "./docker-compose.yml"
           up-flags: "-d --quiet-pull"
