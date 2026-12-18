@@ -1,3 +1,7 @@
+#### 3.4.1: Release
+
+ - NR 4.1.20 and 5.0.12 (#407)
+
 #### 3.4.0: Release
 
  - Upgrade to NR 4.1.19 and 5.0.11 (#405)
