@@ -19,6 +19,8 @@ docker exec -i flowfuse-postgres-1 pg_dump -U root -d flowforge | bzip2 > flowfo
 docker exec -i flowfuse-postgres-1 pg_dump -U root -d ff-context | bzip2 > ff-context-backup.sql.bz2
 ```
 
+If either command shows an error, fix it and run the backup again before you move on. The containers have to be running for the backup to work, and step 2 stops them.
+
 Keep a copy of your current Compose file as well:
 
 ```bash
@@ -43,7 +45,7 @@ docker run --rm -it --name pgupdate \
   pgautoupgrade/pgautoupgrade:16-trixie
 ```
 
-The container upgrades the data directory to version 16 and exits. If it exits with an error, download the new Compose file before moving to [Restore backup to PostgreSQL 16](#restore-sql-backup-to-postgresql-16) rather than starting FlowFuse.
+The container upgrades the data directory to version 16 and exits. If it exits with an error, don't start FlowFuse. Download the new Compose file before moving to [Restore backup to PostgreSQL 16](#restore-sql-backup-to-postgresql-16).
 
 ## 4. Upgrade FlowFuse
 
@@ -78,12 +80,18 @@ docker exec -i flowfuse-postgres-1 psql -U root -tAc 'show server_version'
 
 The command reports a version starting with `16`. Open FlowFuse and confirm your instances, devices and team settings are all there.
 
-Assuming all is well **STOP HERE**, if not the following section explains how to restore from backup
+**If everything looks right, your upgrade is complete. Stop here.** You don't need to restore the backups you made in step 1, but keep them somewhere safe.
 
 ---
 
 ## Restore SQL backup to PostgreSQL 16
 
+> [!WARNING]
+> Skip this section if your upgrade worked. These steps permanently delete your current database and rebuild it from your backups.
+
+Use these steps if [Upgrade the database](#3-upgrade-the-database) exited with an error, or if data was missing when you [checked the upgrade](#5-check-the-upgrade-worked). You need both backup files from [Back up the database](#1-back-up-the-database), so don't continue without them.
+
+If you're unsure whether to restore, or you hit an error you can't resolve, [open a support ticket](https://flowfuse.com/support/) titled "Help upgrading Postgres". Include the step you were on and the full error message.
 
 1. Stop the containers:
     ```bash
@@ -110,3 +118,5 @@ Assuming all is well **STOP HERE**, if not the following section explains how to
     ```bash
     docker compose -p flowfuse up -d
     ```
+    
+When FlowFuse is back up, repeat the checks in [Check the upgrade worked](#5-check-the-upgrade-worked) to confirm the restore worked.
