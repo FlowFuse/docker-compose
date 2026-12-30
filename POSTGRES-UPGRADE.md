@@ -78,6 +78,10 @@ docker exec -i flowfuse-postgres-1 psql -U root -tAc 'show server_version'
 
 The command reports a version starting with `16`. Open FlowFuse and confirm your instances, devices and team settings are all there.
 
+Assuming all is well **STOP HERE**, if not the following section explains how to restore from backup
+
+---
+
 ## Restore SQL backup to PostgreSQL 16
 
 
